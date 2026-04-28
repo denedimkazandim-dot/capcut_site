@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CapCut Style Editor</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0f;
+color:white;
+overflow:hidden;
+}
+
+/* TOP BAR */
+.topbar{
+height:60px;
+background:#000;
+border-bottom:1px solid #222;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 15px;
+}
+
+.btn{
+background:#222;
+border:none;
+color:white;
+padding:8px 12px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.btnw{
+background:white;
+color:black;
+font-weight:bold;
+}
+
+/* MAIN */
+.main{
+display:flex;
+height:calc(100vh - 60px);
+}
+
+/* LEFT TOOLBAR */
+.left{
+width:60px;
+background:#000;
+border-right:1px solid #222;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:12px;
+padding-top:15px;
+}
+
+.ic{
+width:40px;
+height:40px;
+background:#111;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+
+/* CENTER */
+.center{
+flex:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+video{
+width:85%;
+max-width:520px;
+border-radius:15px;
+border:1px solid #333;
+}
+
+/* TIMELINE */
+.timeline{
+display:flex;
+gap:10px;
+margin-top:15px;
+overflow-x:auto;
+width:90%;
+padding:10px;
+}
+
+.clip{
+min-width:130px;
+background:#111;
+border:1px solid #333;
+border-radius:10px;
+cursor:pointer;
+overflow:hidden;
+}
+
+.clip img{
+width:100%;
+height:60px;
+object-fit:cover;
+}
+
+/* RIGHT PANEL */
+.right{
+width:200px;
+background:#000;
+border-left:1px solid #222;
+padding:10px;
+}
+
+.fx{
+width:100%;
+margin-bottom:10px;
+padding:10px;
+background:#111;
+border:1px solid #333;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP -->
+<div class="topbar">
+<div><b>CAPCUT EDITOR</b></div>
+<div>
+<button class="btn">Import</button>
+<button class="btnw">Export</button>
+</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- LEFT -->
+<div class="left">
+<div class="ic">✂</div>
+<div class="ic">🎬</div>
+<div class="ic">🎵</div>
+<div class="ic">⚡</div>
+<div class="ic">T</div>
+</div>
+
+<!-- CENTER -->
+<div class="center">
+
+<video id="video" controls>
+<source src="https://www.w3schools.com/html/mov_bbb.mp4">
+</video>
+
+<div class="timeline">
+
+<div class="clip" onclick="change(1)">
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+</div>
+
+<div class="clip" onclick="change(2)">
+<img src="https://images.unsplash.com/photo-1542751110-97427bbecf20">
+</div>
+
+<div class="clip" onclick="change(3)">
+<img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4">
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+
+<button class="fx" onclick="fx('brightness(1.5)')">Brightness</button>
+<button class="fx" onclick="fx('contrast(1.5)')">Contrast</button>
+<button class="fx" onclick="fx('blur(2px)')">Blur</button>
+<button class="fx" onclick="fx('grayscale(1)')">B&W</button>
+<button class="fx" onclick="fx('none')">Reset</button>
+
+</div>
+
+</div>
+
+<script>
+
+const video=document.getElementById("video");
+
+function change(id){
+if(id==1){
+video.src="https://www.w3schools.com/html/mov_bbb.mp4";
+}
+if(id==2){
+video.src="https://www.w3schools.com/html/movie.mp4";
+}
+if(id==3){
+video.src="https://www.w3schools.com/html/mov_bbb.mp4";
+}
+}
+
+function fx(type){
+video.style.filter=type;
+}
+
+</script>
+
+</body>
+</html>
